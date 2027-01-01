@@ -16,7 +16,7 @@ const rC=canvas('counties'),rS=canvas('states'),rR=canvas('roads'),rB=canvas('ba
 line(WX.inner,'cover',rV,'#b07d12',2,1).addTo(map);
 line(WX.edge,'cover',rV,'#f4b321',3,1).addTo(map);
 const homeSt=L.layerGroup(WX.states.map(r=>line(r,'states',rS,'#fff',2.5))).addTo(map),homeCo=L.layerGroup().addTo(map);
-const V='?v=1231d',json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),
+const V='?v=1231e',json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),
   path=f=>{let y=0,x=0;const o=[];for(let i=0;i<f.length;i+=2)o.push([(y+=f[i])/1e5,(x+=f[i+1])/1e5]);return o};
 const road={I:L.layerGroup(),U:L.layerGroup(),S:L.layerGroup(),R:L.layerGroup()},cn=L.layerGroup(),shields=L.layerGroup(),towns=L.layerGroup(),back=L.layerGroup();
 let base=null;
