@@ -5,7 +5,7 @@ const map=L.map('rmap',{zoomControl:false,attributionControl:false,preferCanvas:
 const canvas=p=>L.canvas({pane:p,padding:.3});
 const line=(pts,pane,renderer,color,weight,opacity=1)=>L.polyline(pts,{pane,renderer,color,weight,opacity,interactive:false,smoothFactor:1});
 const area=L.latLngBounds(C.flatMap(c=>c.r.flat()));
-const pad=()=>({paddingTopLeft:[10,Math.max($('counts').offsetHeight,$('radarTime').offsetHeight)+22],paddingBottomRight:[10,innerWidth<701&&innerHeight>480?96:64]});
+const pad=()=>({paddingTopLeft:[10,Math.max($('counts').offsetHeight,$('radarTime').offsetHeight)+22],paddingBottomRight:[10,innerWidth<701&&innerHeight>480?80:64]});
 /* No glide: Leaflet drops a move that arrives while another one is still gliding. */
 const home=()=>map.fitBounds(area,{...pad(),animate:false});
 home();
@@ -16,7 +16,7 @@ const rC=canvas('counties'),rS=canvas('states'),rR=canvas('roads'),rB=canvas('ba
 line(WX.inner,'cover',rV,'#b07d12',2,1).addTo(map);
 line(WX.edge,'cover',rV,'#f4b321',3,1).addTo(map);
 const homeSt=L.layerGroup(WX.states.map(r=>line(r,'states',rS,'#fff',2.5))).addTo(map),homeCo=L.layerGroup().addTo(map);
-const V='?v=1231b',json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),
+const V='?v=1231d',json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),
   path=f=>{let y=0,x=0;const o=[];for(let i=0;i<f.length;i+=2)o.push([(y+=f[i])/1e5,(x+=f[i+1])/1e5]);return o};
 const road={I:L.layerGroup(),U:L.layerGroup(),S:L.layerGroup(),R:L.layerGroup()},cn=L.layerGroup(),shields=L.layerGroup(),towns=L.layerGroup(),back=L.layerGroup();
 let base=null;
@@ -79,14 +79,14 @@ const KIND={
   hospital:{one:'hospital',many:'hospitals',on:true,min:PLACE_ZOOM,svg:'<rect x="1.5" y="1.5" width="21" height="21" fill="#fff" stroke="#888"/><path d="M9.5 4h5v5.500h5.500v5H14.500V20h-5v-5.500H4v-5h5.500z" fill="#d71414"/>'},
   college:{one:'college',many:'colleges',on:true,min:PLACE_ZOOM,svg:disc('#7d0a20','<path d="M12 5.500 5 11.300h2.200V17h9.600v-5.700H19z" fill="#fff"/>')},
   airport:{one:'airport',many:'airports',on:true,min:PLACE_ZOOM,svg:disc('#0a6ecb','<path d="M12 4c.8 0 1.300 1 1.300 2.200v3.300l6 3.700v1.600l-6-1.700v3.600l1.900 1.400v1.200L12 18.500l-3.200.8v-1.200l1.900-1.400v-3.600l-6 1.700v-1.600l6-3.700V6.200C10.700 5 11.200 4 12 4z" fill="#fff"/>')},
-  school:{one:'school',many:'schools',on:true,min:PLACE_ZOOM,svg:disc('#1e5acd',letter('S'))},
+  school:{one:'school',many:'schools',on:true,min:PLACE_ZOOM,svg:disc('#199632',letter('S'))},
   nursing:{one:'nursing home',many:'nursing homes',on:true,min:PLACE_ZOOM,svg:disc('#d63c8c',letter('N'))},
   mobile:{one:'mobile home park',many:'mobile home parks',on:true,min:PLACE_ZOOM,svg:disc('#eb780f','<path d="M12 5.500 5.500 11.300h1.700V17h9.600v-5.700h1.700z" fill="#fff"/>')},
   camp:{one:'RV park or campground',many:'RV parks and campgrounds',on:true,min:PLACE_ZOOM,svg:disc('#1f7a3a','<path d="M12 5.5 5.500 17h13zM12 11l2.600 6H9.400z" fill="#fff" fill-rule="evenodd"/>')},
   venue:{one:'stadium or event venue',many:'stadiums and event venues',on:true,min:PLACE_ZOOM,svg:disc('#00877a','<ellipse cx="12" cy="12" rx="6" ry="3.500" fill="none" stroke="#fff" stroke-width="1.800"/>'),alt:{'Fairgrounds / event venue':disc('#d03a86','<path d="M12.00 5.10L13.76 9.87L18.85 10.08L14.85 13.23L16.23 18.12L12.00 15.30L7.77 18.12L9.15 13.23L5.15 10.08L10.24 9.87z" fill="#fff"/>')}},
   fire:{one:'fire department',many:'fire departments',on:true,min:PLACE_ZOOM,svc:1,svg:disc('#be1414','<path d="M12.6 4.400C15 7.500 17 9.800 17 13.200c0 3.400-2.200 5.600-5 5.600s-4.900-2.200-4.900-5.400c0-1.400.5-2.500 1.300-3.300l1.200 1.900C11.200 9.700 12 7.500 12.600 4.400z" fill="#fff"/><path d="M12.200 11.800c1.100 1.200 1.800 2.200 1.800 3.500 0 1.400-.9 2.300-2 2.300s-1.900-.9-1.900-2.200c0-1.300 1.200-2.100 2.100-3.600z" fill="#be1414"/>')},
   police:{one:'police or sheriff site',many:'police and sheriff sites',on:true,min:PLACE_ZOOM,svc:1,svg:disc('#192d78','<path d="M12.00 5.10L13.76 9.87L18.85 10.08L14.85 13.23L16.23 18.12L12.00 15.30L7.77 18.12L9.15 13.23L5.15 10.08L10.24 9.87z" fill="#fff"/>')},
-  ems:{one:'ambulance or rescue station',many:'ambulance and rescue stations',on:true,min:PLACE_ZOOM,svc:1,svg:disc('#00828c','<path d="M12 5v14M5.940 8.500l12.120 7M5.940 15.500l12.120-7" stroke="#fff" stroke-width="3.200"/>')},
+  ems:{one:'ambulance or rescue station',many:'ambulance and rescue stations',on:true,min:PLACE_ZOOM,svc:1,svg:disc('#1e5acd','<path d="M12 5v14M5.940 8.500l12.120 7M5.940 15.500l12.120-7" stroke="#fff" stroke-width="3.200"/>')},
   church:{one:'church',many:'churches',on:true,min:CHURCH_ZOOM,svg:disc('#541496','<path d="M10.700 5h2.600v3.400h3.200V11h-3.200v8h-2.600v-8H7.500V8.400h3.200z" fill="#fff"/>')},
   /* Words on the map, as in GR3: they are not counted in warnings. */
   exit:{many:'interstate exits',on:true,min:PLACE_ZOOM,words:'x',svg:'<rect x="1" y="6" width="22" height="12" rx="2" fill="#000" stroke="#fff"/><text x="12" y="15.500" text-anchor="middle" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" font-weight="700" fill="#fff">Exit</text>'},
@@ -293,7 +293,7 @@ async function find(a){
 let trip=0;
 /* ride: the map is keeping up with My location. Dragging, a jump to a warning, or going anywhere else ends it. */
 let ride=false;function setRide(v){ride=v;$('me').setAttribute('aria-pressed',v)}
-const go=async a=>{setRide(false);const me=++trip;held=a.key;since=Date.now();$('focus').classList.remove('open');const g=a.geo?L.geoJSON(a.geo).getBounds():await find(a);if(me!==trip||held!==a.key||!g.isValid())return;if(us){const b=closest(g.getCenter());if(b!==radar)tune(b)}map.fitBounds(g,{...(squat()&&innerWidth>=600?{paddingTopLeft:[175,62],paddingBottomRight:[345,58]}:{...pad(),paddingBottomRight:[20,innerWidth<701?240:innerHeight<600?110:240]}),maxZoom:10.5,animate:false});box()};
+const go=async a=>{setRide(false);const me=++trip;held=a.key;since=Date.now();$('focus').classList.remove('open');const g=a.geo?L.geoJSON(a.geo).getBounds():await find(a);if(me!==trip||held!==a.key||!g.isValid())return;if(us){const b=closest(g.getCenter());if(b!==radar)tune(b)}map.fitBounds(g,{...(squat()&&innerWidth>=600?{paddingTopLeft:[175,62],paddingBottomRight:[345,58]}:{...pad(),paddingBottomRight:[20,innerWidth<701?224:innerHeight<600?110:240]}),maxZoom:10.5,animate:false});box()};
 const goHome=keep=>{setRide(false);held=null;if(keep)home();else coverHome();box()};
 function box(){
   const a=live().find(x=>x.key===held),f=$('focus');f.hidden=!a;if(!a)return;

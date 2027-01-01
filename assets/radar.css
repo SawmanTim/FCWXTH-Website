@@ -85,8 +85,8 @@
 @media(hover:none){#zin,#zout{display:none}}
 @media(max-width:700px){#counts,#radarTime{font-size:12px}#counts>b,#counts:not(:has(*)),#counts button,#radarTime{padding:4px 10px}.scale{padding:3px 8px;font-size:11px}.scale span{font-size:10px;padding-left:2px}#focus{padding:8px 14px}}
 @media(max-width:700px) and (min-height:481px){#drive{left:12px;max-width:none;text-align:center}#menote{left:12px;max-width:none}
-  /* The color strip keeps the full width, with Menu just above its right end. */
-  .tools{flex-wrap:wrap;justify-content:flex-end;gap:6px}.scale{order:1;flex:0 0 100%}.scale u,.scale em{font-size:11px}#mlist,#plist,#clist,#info{bottom:96px;max-height:calc(100% - 106px)}#focus{bottom:96px}}
+  /* The color strip sits on the map's bottom edge, full width, with Menu centered above it (Tim, 12/31/26). */
+  .tools{left:0;right:0;bottom:0;flex-wrap:wrap;justify-content:center;gap:6px}.scale{order:1;flex:0 0 100%;border-radius:0;margin:0;background:#000;padding:3px 12px}.scale u,.scale em{font-size:11px}#mlist,#plist,#clist,#info{bottom:80px;max-height:calc(100% - 90px)}#focus{bottom:80px}#mlist{left:0;right:0;margin:auto}}
 /* Sideways phone: the warning's own box sits at the right and scrolls inside itself; the color strip and Menu step aside for the "You are here" box. */
 @media(max-height:480px){#counts,#radarTime{font-size:12px}#menu,#radarTime,#counts>b,#counts:not(:has(*)),#counts button{min-height:40px}#rmap:has(.mepop)~.tools{visibility:hidden}
   #mlist{grid-template-columns:repeat(3,1fr);width:min(460px,calc(100% - 24px));bottom:54px}#mlist button{min-height:42px;font-size:13px}
