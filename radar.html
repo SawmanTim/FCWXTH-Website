@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FCWXTH Storm Shepherd Radar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live radar with warnings for 27 counties in Alabama, Mississippi and Tennessee, from Franklin County Weather with Tim Haithcock.">
+<meta property="og:title" content="Storm Shepherd Radar">
+<meta property="og:description" content="Live radar with warnings for 27 counties in Alabama, Mississippi and Tennessee, from Franklin County Weather with Tim Haithcock.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fcwxth.com/radar.html">
+<meta property="og:image" content="https://fcwxth.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tim Haithcock Weather. No Spin. Just Weather.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/DejaVuSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/site.css?v=1234h">
+<link rel="stylesheet" href="assets/radar.css?v=1234h">
+</head>
+<body class="ssr">
+<header>
+  <a class="brand" href="index.html"><img src="assets/fcwxth-logo.webp" alt="Franklin County Weather home" width="52" height="52"></a>
+  <h1>Storm Shepherd Radar</h1>
+</header>
+<main>
+  <div id="rmap" role="region" aria-label="Live radar map"></div>
+  <div id="counts" aria-live="polite">Loading warnings</div>
+  <button id="me" type="button" aria-pressed="false">My location</button>
+  <button id="find" type="button" aria-expanded="false" aria-controls="flist">Find my town</button>
+  <p id="radarTime" role="status">Loading radar</p>
+  <div id="flist" role="group" aria-label="Find my town" hidden>
+    <form id="fform"><label for="town">Town or zip code</label><input id="town" type="search" autocomplete="off" placeholder="Russellville or 35653"><button id="fclose" type="button">Close</button></form>
+    <div id="fout" aria-live="polite"></div>
+  </div>
+  <p id="menote" role="status" hidden></p>
+  <p id="drive" role="status" hidden>Do not use this page while driving. Let a passenger watch it.</p>
+  <div id="stale" role="alert" hidden></div>
+  <div id="focus" hidden></div>
+  <div id="plist" role="group" aria-label="Storm layers and places on the map" hidden></div>
+  <div id="clist" role="group" aria-label="Follow warnings" hidden></div>
+  <div id="rlist" role="group" aria-label="Choose a radar" hidden></div>
+  <div class="tools">
+    <button id="play" type="button">Play loop</button>
+    <button id="home" type="button">27 counties</button>
+    <button id="radars" type="button" aria-expanded="false" aria-controls="rlist" title="Choose a radar">KGWX</button>
+    <button id="places" type="button" aria-expanded="false" aria-controls="plist">Layers</button>
+    <button id="follow" type="button" aria-pressed="true" aria-expanded="false" aria-controls="clist">Follow warnings</button>
+    <button id="smooth" type="button" aria-pressed="true">Smooth</button>
+    <div class="scale" role="img" aria-label="Radar colors from 10 to 70 dBZ, light to heavy"><b><u>Light</u><em>dBZ</em><u>Heavy</u></b><i></i><span style="--n:2">10</span><span style="--n:3">20</span><span style="--n:4">30</span><span style="--n:5">40</span><span style="--n:6">50</span><span style="--n:7">60</span><span style="--n:8">70</span></div>
+  </div>
+  <div id="info" role="group" aria-label="About this map" hidden><h2>About this map</h2>
+    <p><b>Not an official source.</b> Lists of places may not be complete. For official warnings, go to <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</p>
+    <p>Weather: National Weather Service and Storm Prediction Center.</p>
+    <p>Maps: U.S. Census Bureau and © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+    <p>My location works in your own browser. Tim never receives it. <a href="index.html#privacy">Your privacy</a></p></div>
+</main>
+<div class="strip"><b>This page does not sound an alarm. Have another way to get warnings, day and night.</b><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button id="about" type="button" aria-expanded="false" aria-controls="info">About this map</button></div>
+<noscript><p style="padding:20px">This page needs JavaScript. For current warnings, go to weather.gov.</p></noscript>
+<script src="assets/leaflet.js"></script>
+<script src="assets/data.js?v=1234h"></script>
+<script src="assets/common.js?v=1234h"></script>
+<script src="assets/radar.js?v=1234h"></script>
+</body>
+</html>

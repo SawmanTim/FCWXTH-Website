@@ -1,0 +1,19 @@
+{
+ "made": "2026-12-31T15:05:00-06:00",
+ "level": 0,
+ "watch": 0,
+ "head": "Quiet for now",
+ "text": [
+  "No severe weather is in the forecast for our area from Thursday, December 31 through Monday, January 4. Saturday, January 2 may bring some light rain or drizzle. It turns windy Sunday evening, January 3, into Monday morning, with gusts of 30 to 40 mph possible in north Alabama, and rain is likely Monday. The National Weather Service does not expect severe storms with that rain, but details could still change."
+ ],
+ "do": "Nothing you need to do right now. Check back for the next briefing.",
+ "pictures": [
+  {
+   "src": "2026-12-31_1505/01_spc.webp",
+   "w": 1600,
+   "h": 1786,
+   "title": "The official outlook",
+   "note": "Where the Storm Prediction Center says severe storms are possible. Our 27 counties are outlined in gold."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+.ssr{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#000}
+.ssr header{position:relative;flex-wrap:nowrap;gap:16px;padding:4px 16px;justify-content:space-between}
+.ssr h1{font-size:clamp(16px,2.2vw,30px);color:var(--gold);letter-spacing:-.01em;margin-right:auto}
+#radarTime{position:absolute;z-index:900;right:12px;top:12px;font-weight:700;font-size:15px;color:var(--gold);background:#000d;border:2px solid currentColor;border-radius:8px;padding:8px 14px;white-space:nowrap}
+#radarTime.late{color:#ff8080}
+.ssr main{position:relative;flex:1;min-height:0}
+#rmap{position:absolute;inset:0;background:#000;font:inherit}
+#counts{position:absolute;z-index:900;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:700;font-size:15px;max-width:calc(100% - 220px)}
+#counts:empty{display:none}
+#counts>b,#counts:not(:has(*)){background:#000d;border:2px solid var(--gold);color:var(--gold);border-radius:8px;padding:8px 14px}
+#counts button{background:var(--c);color:var(--t);border:2px solid #fff;text-align:left}
+#stale{position:absolute;z-index:1000;left:50%;top:var(--after,66px);transform:translateX(-50%);background:#c00;color:#fff;border:3px solid #fff;border-radius:8px;padding:12px 20px;font-weight:700;width:max-content;max-width:calc(100% - 24px)}
+#stale a{color:#fff}
+#focus{position:absolute;z-index:890;left:50%;bottom:70px;transform:translateX(-50%);width:max-content;max-width:min(720px,calc(100% - 24px));background:#000e;border:3px solid var(--c);border-radius:10px;padding:10px 20px;text-align:center;line-height:1.4}
+#focus b{display:block;font-size:clamp(18px,2vw,26px)}#focus p{font-size:15px;margin:0 auto}
+#focus .ins{font-size:14px;margin-top:4px}#focus .ins b{display:inline;font-size:inherit;color:var(--gold)}.ins i{font-style:normal;color:var(--gray)}
+#plist,#rlist,#clist{position:absolute;z-index:950;left:12px;bottom:70px;display:grid;gap:6px;background:#000;border:2px solid var(--gold);border-radius:10px;padding:8px;width:300px;max-height:calc(100% - 110px);overflow-y:auto;max-width:calc(100% - 24px)}#plist[hidden],#rlist[hidden],#clist[hidden]{display:none}#plist p,#rlist p,#clist p{font-size:11px;line-height:1.4;color:var(--gray);margin:4px}
+#plist button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:1px solid var(--line);padding:5px 12px;opacity:.65}#plist button[aria-pressed=true]{border-color:var(--gold);opacity:1}#plist small{display:block;font-weight:400;font-size:12px;color:var(--gray)}#plist svg{flex:none}
+#rlist button{text-align:left;background:none;border:1px solid var(--line)}#rlist button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}#rlist .rnow{font-size:14px;color:#fff}#rlist .rnow b{color:var(--gold)}
+#rlist .rkey{display:grid;grid-template-columns:28px 1fr 28px 1fr;align-items:center;gap:4px 6px;font-size:12px}.rkey .site{position:relative;width:28px;height:28px}
+/* Radar sites: GR3's pink ring and dot colors. */
+.site i{position:absolute;left:1px;top:1px;width:26px;height:26px;border-radius:50%;border:2px solid #ff4fc7;background:radial-gradient(circle,var(--d) 0 4.5px,transparent 5.5px)}
+.site.up{--d:#0f0}.site.down{--d:#ff2828}.site.unk{--d:#0ff}.site.sel i{border-color:#fff;background:#2878ff}.site.sel.off i{border:4px solid #ff2828}
+.site span{position:absolute;left:32px;top:50%;transform:translateY(-50%);font:700 13px/1.1 "DejaVu Sans",Verdana,sans-serif;color:#becdd7;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}.site small{display:none;position:absolute;top:100%;left:0;font-size:11px;font-weight:400}.site.near small{display:block}
+/* GR3 text layers: exits 17 px white, communities 13 px light blue, brand font bold. */
+.wd span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 17px "DejaVu Sans",Verdana,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}.wd.town span{font-size:13px;color:#96cdff}
+.site.far i{transform:scale(.5)}.site.far.sel i{transform:scale(.7)}.site.far span{display:none}
+.pin svg{display:block;filter:drop-shadow(0 0 2px #000)}
+.tools{position:absolute;z-index:900;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}
+.tools>*{pointer-events:auto}
+.tools button{background:#000d;border:1px solid var(--line)}.tools button:hover{background:var(--panel)}.tools #play{background:var(--gold)}
+.tools button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.scale{margin-left:auto;width:250px;display:grid;grid-template-columns:repeat(7,1fr);background:#000d;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:700}
+.scale b{grid-column:1/-1;display:flex;justify-content:space-between;margin-bottom:3px}.scale em{font-style:normal}.scale u{text-decoration:none}
+.scale i{grid-column:1/-1;height:12px;background:linear-gradient(90deg,#a4a4ff,#6464c0 14.28%,#4080ff 14.28%,#204080 28.57%,#0f0 28.57%,#008000 42.86%,#ff0 42.86%,#ff8000 57.14%,#f00 57.14%,#a00000 71.43%,#f0f 71.43%,#800080 85.71%,#fff 85.71%,#808080)}
+.ssr .leaflet-top.leaflet-right{top:0}
+.cn{color:#aaa;font:400 13px "DejaVu Sans",Verdana,sans-serif;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}.cn span{position:absolute;transform:translate(-50%,-50%)}
+.sh{font:700 11px "DejaVu Sans",Verdana,sans-serif}.sh span{position:absolute;transform:translate(-50%,-50%);background:#1c1c1c;color:#fff;border:1px solid #ddd;border-radius:3px;padding:1px 5px}.sh .I{background:#003f87;border-color:#fff}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#000;color:#fff;border:1px solid var(--gold);border-radius:8px}
+.leaflet-popup-content{font:14px/1.5 "DejaVu Sans",Verdana,sans-serif;max-height:40vh;overflow:auto}.leaflet-popup-content p{margin:6px 0}.leaflet-popup-content b{color:var(--gold)}.leaflet-popup-content pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
+@media(max-width:700px){
+  .ssr header{gap:10px;padding:4px 10px}.ssr header img{width:42px;height:42px}
+  /* color bar: one thin strip */
+  .scale{order:-1;width:100%;margin:0;grid-template-columns:auto repeat(7,1fr) auto auto;align-items:center;column-gap:0;padding:3px 8px;font-size:11px}.scale b{display:contents}.scale u:first-child{grid-area:1/1;margin-right:8px}.scale u:last-child{grid-area:1/9;margin-left:8px}.scale em{grid-area:1/10;margin-left:8px;color:var(--gray)}
+  .scale i{grid-area:1/2/auto/9;height:18px}.scale span{grid-row:1;grid-column:var(--n);z-index:1;padding-left:2px;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}
+  .tools{bottom:8px;gap:6px}.tools button{flex:1 1 30%;padding:0 4px;font-size:12px;line-height:1.2}#radarTime{font-size:13px}#radarTime.late{font-size:11px;padding:8px}
+  #plist,#rlist,#clist{bottom:140px;max-height:calc(100% - 150px)}#focus{bottom:146px;padding:8px 14px}#counts{font-size:13px;max-width:calc(100% - 200px)}
+}
+@media(max-height:480px){.tools{bottom:8px}#focus{bottom:62px}}
+
+#plist h2,#clist h2{font-size:15px;letter-spacing:0;color:var(--gold);margin:6px 4px 0}
+#clist>button{text-align:left;background:none;border:1px solid var(--line);padding:6px 12px}#clist button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}#clist small{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#clist .pick button{background:none;border:1px solid var(--line);padding:0;min-height:0;height:34px;line-height:1;font-size:13px}#clist .pick button[aria-pressed=true]{background:var(--gold);color:#000!important}
+#me{position:absolute;z-index:890;right:12px;top:12px;min-height:44px;padding:0 14px;font-size:14px;background:#000d;border:2px solid var(--line)}#me[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#menote{position:absolute;z-index:900;right:64px;top:var(--after,66px);max-width:260px;margin:0;background:#000;border:2px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:14px}#menote[hidden]{display:none}
+.me i{display:block;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid #000;box-shadow:0 0 0 3px #fff}
+.mepop .hot{color:#ff8080;font-weight:700}.mepop button{min-height:40px;padding:0 12px;font-size:13px}
+/* On a phone the "You are here" box needs the room, so the button and zoom step aside until it is closed. */
+@media(max-width:700px){#rmap:has(.mepop)~#me,#rmap:has(.mepop) .leaflet-control-zoom{visibility:hidden}}
+/* Live banner in the header, right beside the title. */
+.ssr h1:has(+#live){margin-right:0}
+.ssr #live{flex-wrap:nowrap;min-height:44px;padding:0 18px 0 6px;gap:12px;margin:0 auto 0 8px;border-radius:22px;border:2px solid #ff5a5a;background:linear-gradient(180deg,#d81e1e,#980d0d);box-shadow:0 0 14px #ff2a2a66;font-size:15px;white-space:nowrap}
+.ssr #live:hover{background:linear-gradient(180deg,#ee2b2b,#ad1212)}
+.ssr #live b{display:flex;align-items:center;gap:8px;border-radius:16px;padding:5px 12px;font-size:14px}
+.ssr #live b::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#d81e1e;animation:onair 1.6s ease-in-out infinite}
+@keyframes onair{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.ssr #live b::before{animation:mefade 2s ease-in-out infinite}}
+@media(max-width:900px){.ssr #live span{display:none}.ssr #live{font-size:13px;gap:8px;padding-right:14px;margin-left:0}.ssr #live b{font-size:12px}}
+@media(max-width:700px){.ssr #live{padding:0;margin-left:auto;margin-right:0;background:none;border:0;box-shadow:none}.ssr #live b{background:linear-gradient(180deg,#d81e1e,#980d0d);color:#fff;border:2px solid #ff5a5a;font-size:12px;padding:7px 10px}.ssr #live b::before{background:#fff}.ssr #live u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ssr header:has(#live){gap:8px;padding-left:10px;padding-right:10px}}
+#find{position:absolute;z-index:890;right:12px;top:12px;min-height:44px;padding:0 14px;font-size:14px;background:#000d;border:2px solid var(--line)}
+#flist{position:absolute;z-index:1000;right:12px;top:12px;width:min(340px,calc(100% - 24px));background:#000;border:2px solid var(--gold);border-radius:10px;padding:10px;max-height:calc(100% - 24px);overflow-y:auto}#flist[hidden]{display:none}
+#fform{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}#fform label{grid-column:1/-1;font-weight:700;color:var(--gold)}#town{min-width:0;height:46px;font:16px "DejaVu Sans",Verdana,sans-serif;background:#111417;color:#fff;border:2px solid var(--line);border-radius:8px;padding:0 12px}#town:focus-visible{outline:2px solid var(--gold)}
+#fout{display:grid;gap:6px;margin-top:8px}#fout:empty{display:none}#fout p{margin:0;font-size:14px}#fout button{text-align:left;padding:6px 12px;font-size:15px}#fout small{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+@media(max-width:700px){#rmap:has(.mepop)~#find{visibility:hidden}}
+@media(max-height:480px){.tools{bottom:8px}#focus{bottom:62px}}
+/* The white center of the My location / Find my town dot pulses; the ring stays still so the spot is always clear. */
+.me i{background:#000;position:relative}.me i::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:mepulse 1.6s ease-in-out infinite}
+@keyframes mepulse{50%{transform:scale(.35);opacity:.55}}
+/* Devices set to less motion (Tim's PC is one) get a fade with no change in size. */
+@keyframes mefade{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.me i::before{animation:mefade 2s ease-in-out infinite}}
+/* Safety line at road speed, under the location buttons; where the "You are here" box takes their place on a phone, it sits above the color bar. */
+#drive{position:absolute;z-index:899;right:64px;top:var(--after,66px);max-width:300px;margin:0;background:#000;border:2px solid #ff8080;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;font-weight:700}#drive[hidden]{display:none}
+@media(max-height:480px){#drive{top:var(--r2);left:12px;right:auto;max-width:215px}#rmap:has(.mepop)~.tools{visibility:hidden}}
+/* Sideways phone: the warning's own box needs to be read, so the color bar steps aside while one is up. */
+@media(max-height:480px){#focus:not([hidden])~.tools .scale{display:none}#focus{bottom:60px;padding:5px 14px;font-size:12px;line-height:1.35}#focus p{margin:0;font-size:12px}#focus b{font-size:14px}}
+/* ---------- Top row ---------- warnings on the left; My location, Find my town and the radar box on the right.
+   rows() in radar.js measures the first box and sets --r2 (second row), --after (below the buttons) and --first (gap under the first warning box). */
+#radarTime,#counts>b,#counts:not(:has(*)){min-height:44px;display:flex;align-items:center;margin:0}
+#counts{max-width:calc(100% - 510px);pointer-events:none}#counts>*{pointer-events:auto}#counts>:first-child:not(:last-child){margin-bottom:var(--first,0)}
+#radarTime{position:absolute}#me{right:calc(12px + var(--tw,180px) + 8px + var(--fw,138px) + 8px)}#find{right:calc(12px + var(--tw,180px) + 8px)}
+.leaflet-top .leaflet-control-zoom{margin-top:var(--after,66px)!important}
+@media(max-width:899px){#counts{max-width:calc(100% - 300px)}#me,#find{top:var(--r2,66px)}#find{right:12px}#me{right:calc(12px + var(--fw,138px) + 8px)}}
+@media(max-width:700px){
+  #counts{font-size:12px;max-width:calc(100% - var(--tw,160px) - 32px)}#counts>*,#counts:not(:has(*)){padding:6px 10px}
+  #me,#find{width:calc(50% - 16px);padding:0 6px}#menote{left:12px;right:64px;max-width:none}
+  #drive{left:12px;right:12px;max-width:none;top:var(--dt)}#drive{text-align:center}}
+/* Keep the warning's own box clear of the color bar, and of the warning list on a sideways phone. */
+@media(min-width:701px) and (min-height:481px){#focus{bottom:112px}}
+@media(max-height:480px) and (min-width:701px){#focus{left:auto;right:64px;transform:none;max-width:calc(100% - 392px)}}
+/* Sideways phone: all four fit in the top row at a smaller size, so the warning's own box never reaches the two buttons. */
+@media(max-height:480px) and (min-width:600px){
+  #me,#find{top:12px;width:auto;padding:0 9px;font-size:12px}#find{right:calc(12px + var(--tw,150px) + 6px)}#me{right:calc(12px + var(--tw,150px) + 6px + var(--fw,110px) + 6px)}
+  #radarTime,#counts,#counts>*{font-size:12px}#radarTime,#counts>*,#counts:not(:has(*)){padding-left:9px;padding-right:9px}
+  #counts{max-width:calc(100% - var(--tw,150px) - var(--fw,110px) - 140px)}
+  /* The places list scrolls inside the box instead of growing up over the buttons. */
+  #focus{left:auto;right:64px;transform:none;width:max-content;max-width:min(calc(100% - 392px),330px);max-height:calc(100% - var(--after,66px) - 66px);overflow-y:auto}}
+/* Smaller phones sideways: the six buttons stay in one row too. */
+@media(max-height:480px) and (min-width:600px) and (max-width:700px){
+  .tools{display:flex;flex-wrap:nowrap;gap:6px}.tools button{flex:1 1 auto;width:auto;padding:0 6px;font-size:12px;white-space:nowrap}
+  #focus{max-width:calc(100% - 326px)}}
+
+/* ---------- Bottom strip ---------- the safety line on solid black under the map; everything else opens from the button. */
+.strip{position:relative;flex:none;display:flex;align-items:center;gap:6px 18px;background:#000;border-top:1px solid var(--line);padding:3px 12px;font-size:12px;line-height:1.35}
+.strip b{color:var(--gold);margin-right:auto}.strip .osm{color:var(--gray);white-space:nowrap}
+.strip button{flex:none;min-height:32px;padding:0 12px;font-size:12px;background:none;border:1px solid var(--line)}.strip button[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+#info{position:absolute;z-index:960;right:12px;bottom:10px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 20px);overflow-y:auto;background:#000;border:2px solid var(--gold);border-radius:10px;padding:12px 16px}#info[hidden]{display:none}
+#info h2{font-size:16px;letter-spacing:0;color:var(--gold);margin:0 0 8px}#info p{font-size:14px;line-height:1.5;margin:0 0 8px}#info a{color:var(--gold)}
+@media(hover:none){.strip button{min-height:40px}}
+@media(max-width:700px){.strip .osm{display:none}.strip{font-size:11px;padding:3px 10px}.strip button{min-height:40px;font-size:11px;padding:0 10px}}
+.insb{display:none}
+@media(max-width:700px),(max-height:480px){#focus .insb{display:inline-block;min-height:36px;padding:0 14px;margin-top:4px;font-size:12px;border:1px solid var(--line)}#focus:not(.open) .ins{display:none}}
+
+/* Sideways phone: keep the About text clear of the zoom buttons. */
+@media(max-height:480px){#info{padding-right:64px}}

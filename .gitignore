@@ -1,0 +1,11 @@
+# Only the website itself is public
+/*
+!/index.html
+!/radar.html
+!/404.html
+!/CNAME
+!/.nojekyll
+!/.gitignore
+!/assets/
+*.tmp
+*.bak*

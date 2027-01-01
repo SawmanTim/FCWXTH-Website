@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Franklin County Weather with Tim Haithcock</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live radar, warnings, forecasts and severe weather outlooks for Franklin County and 27 counties in Alabama, Mississippi and Tennessee. No Spin. Just Weather.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Franklin County Weather with Tim Haithcock">
+<meta property="og:description" content="Live radar, warnings and forecasts for 27 counties in Alabama, Mississippi and Tennessee.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fcwxth.com/">
+<meta property="og:image" content="https://fcwxth.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tim Haithcock Weather. No Spin. Just Weather.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/DejaVuSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/site.css?v=1234h">
+</head>
+<body>
+<a class="skip" href="#now">Skip to current alerts</a>
+<div id="hero"><picture><source media="(max-width:900px)" srcset="assets/thwx-banner.webp?v=4" width="2048" height="760"><img src="assets/thwx-banner-wide.webp?v=3" width="4048" height="760" alt="Tim Haithcock Weather. No Spin. Just Weather." fetchpriority="high"></picture></div>
+
+<header>
+  <a class="brand" href="#now">
+    <img src="assets/fcwxth-logo.webp" alt="" width="64" height="64">
+    <span><b>Franklin County Weather</b><i>with Tim Haithcock</i></span>
+  </a>
+  <nav aria-label="Page sections">
+    <a href="radar.html">Radar</a><a href="#briefing" id="brNav" hidden>Briefing</a><a href="#county">Forecast</a><a href="#outlook">Outlook</a><a href="#watch">Videos</a><a href="#safety">Safety</a><a href="#about">About</a>
+  </nav>
+  <a class="btn" href="https://www.youtube.com/@timhaithcockweather/live" target="_blank" rel="noopener">Watch<span class="wide">&nbsp;on YouTube</span></a>
+</header>
+
+<main>
+<section id="now" aria-label="Current alerts and radar">
+  <div class="status">
+    <h1 id="headline">Checking for warnings</h1>
+    <p id="sub" role="status">Getting the latest from the National Weather Service.</p>
+    <div id="alerts"></div>
+    <p class="stamp" id="alertStamp"></p>
+  </div>
+  <div class="mapwrap" id="mapwrap">
+    <div id="map" role="region" aria-label="Radar map of the 27-county coverage area. Choose a county from the list below the map to see its forecast."></div>
+    <div class="mapbar">
+      <button id="play" type="button">Play loop</button>
+      <span id="radarTime">Loading radar</span>
+      <a class="btn" href="radar.html">Full radar</a>
+    </div>
+    <div class="key" aria-label="Radar colors, light to heavy"><span>Light</span><i></i><span>Heavy</span></div>
+  </div>
+</section>
+
+<section id="briefing" class="band" hidden>
+  <div class="head"><h2>Severe weather briefing</h2><p class="stamp" id="brStamp"></p></div>
+  <div class="brief">
+    <div id="brText"></div>
+    <div id="brMain"></div>
+  </div>
+  <div id="brMore" class="brpics"></div>
+  <p class="stamp">Tim's briefing is made twice a day, about 3 AM and 3 PM. It is not a warning. The official outlook comes from the NOAA Storm Prediction Center. Tap a graphic to see it larger.</p>
+</section>
+
+<section id="station" class="band dark" aria-label="Tim's weather station">
+  <div id="wcard" class="wcard"><p class="off">Loading Tim's weather station</p></div>
+</section>
+
+<section id="county" class="band">
+  <div class="head">
+    <h2 id="countyTitle">Franklin County, Alabama</h2>
+    <label for="pick">Your county <select id="pick"></select></label>
+  </div>
+  <p id="countyAlert" class="calert"></p>
+  <div class="wx">
+    <div class="nowcard" id="obs"></div>
+    <div class="hours">
+      <h3>Next 24 hours</h3>
+      <div id="hourly" class="msg">Loading</div>
+    </div>
+  </div>
+  <h3>Seven-day forecast</h3>
+  <div id="week" class="msg">Loading</div>
+  <p class="stamp" id="fcStamp"></p>
+</section>
+
+<section id="outlook" class="band dark">
+  <div class="head"><h2>Severe weather outlook, next three days</h2></div>
+  <p class="lede">The Storm Prediction Center rates the chance of severe thunderstorms from 1 to 5. Each county below shows the highest level that touches it. Franklin County, Alabama, is outlined in gold.</p>
+  <div id="spc" class="spc"></div>
+  <ol class="scale" aria-label="Risk levels">
+    <li style="--c:#66A366"><b>1</b>Marginal</li><li style="--c:#FFE066"><b>2</b>Slight</li><li style="--c:#FFA366"><b>3</b>Enhanced</li><li style="--c:#E06666"><b>4</b>Moderate</li><li style="--c:#EE99EE"><b>5</b>High</li>
+  </ol>
+  <p class="stamp">Source: NOAA Storm Prediction Center. A low number is not a promise. Dangerous storms can happen at level 1.</p>
+</section>
+
+<section id="watch" class="band">
+  <div class="watch">
+    <div class="player" id="player">
+      <img src="assets/tim.webp" alt="Tim Haithcock, smiling and pointing toward the camera" width="1280" height="976" loading="lazy">
+      <button id="playVideo" type="button"><span class="tri" aria-hidden="true"></span>Play the newest video</button>
+    </div>
+    <div>
+      <h2>Where to find Tim</h2>
+      <h3>YouTube, when storms are moving in</h3>
+      <p>Live coverage with radar, warnings as they are issued, and where the storm is headed next. Severe weather briefings are posted here too.</p>
+      <p><a class="btn" href="https://www.youtube.com/@timhaithcockweather" target="_blank" rel="noopener">Open the YouTube channel</a></p>
+      <h3>Facebook, all day and all night</h3>
+      <p>Current conditions, watches, warnings and forecasts for the whole coverage area. Seen damage, hail or flooding? Send it to Tim there, once you are safe.</p>
+      <p><a class="btn line" href="https://www.facebook.com/FCWXTH" target="_blank" rel="noopener">Open the Facebook page</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="band dark">
+  <h2>Know what to do before it happens</h2>
+  <div class="ww">
+    <div><h3>Watch: get ready</h3><p>The weather could turn dangerous. Know where you will go, charge your phone, and keep checking back.</p></div>
+    <div><h3>Warning: act now</h3><p>Dangerous weather is happening or about to happen. Go to your safe place now.</p></div>
+  </div>
+  <div class="haz">
+    <div><h3>Tornado</h3><p>Go to the lowest floor, in a small inside room away from windows. Cover your head. A mobile home is not safe, even tied down. Leave early for a shelter or sturdy building.</p></div>
+    <div><h3>Severe thunderstorm</h3><p>Get inside a sturdy building and stay away from windows. Strong straight-line winds can do as much damage as a tornado.</p></div>
+    <div><h3>Flash flood</h3><p>Move to higher ground. Never drive or walk into water over a road. Turn around, don't drown.</p></div>
+    <div><h3>Lightning</h3><p>If you hear thunder, go indoors. Wait 30 minutes after the last thunder before going back out.</p></div>
+    <div><h3>Ice and snow</h3><p>Stay off icy roads if you can. Keep blankets, water and medicine ready. Run a generator outside only, at least 20 feet from doors and windows. Never heat your home with an oven or grill.</p></div>
+    <div><h3>Extreme heat</h3><p>Drink water often, and take breaks in the shade or air conditioning. Never leave children or pets in a parked car. Confusion or passing out in the heat is an emergency. Call 911.</p></div>
+  </div>
+  <h3>Have more than one way to get warnings</h3>
+  <ul class="ways">
+    <li><b>NOAA Weather Radio</b> with battery backup. It works when cell service is out.</li>
+    <li><b>Emergency alerts on your phone.</b> They are free. Check that they are turned on in your settings.</li>
+    <li><b>Live coverage</b> from a local source you trust, so you know what is headed your way.</li>
+  </ul>
+</section>
+
+<section id="weathercall" class="band gold">
+  <div class="wc">
+    <div>
+      <p class="paid">Paid service, not part of the forecast</p>
+      <h2>A phone call when a tornado warning includes your address</h2>
+      <p>Tim offers WeatherCall NexGen. Your phone rings, day or night, for every tornado warning that includes your address, and for the most extreme thunderstorms and flash flood emergencies. Other warnings come by text and email. No app to install, and it works on a landline too.</p>
+      <p>Always keep more than one way to receive warnings.</p>
+    </div>
+    <div class="price">
+      <strong>$15 <span>a year</span></strong>
+      <p>It renews automatically, and you can cancel anytime.</p>
+      <a class="btn black" href="https://bit.ly/4bpjHdO" target="_blank" rel="noopener">Learn more or sign up</a>
+      <p class="small">Tim is paid for sign-ups through this link.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="about">
+    <div>
+      <h2>No Spin. Just Weather.</h2>
+      <p class="lede">Tim Haithcock has shared weather with his family, friends, neighbors and church since 2021. It started on his personal Facebook page. Franklin County Weather got its own page on March 29, 2023, and now covers 27 counties in three states, live from Studio 103, his home studio.</p>
+<p class="lede">On March 20, 2026, Tim Haithcock Weather became the umbrella over it all. It is Tim's own independent broadcast, and it lets him work alongside several partner organizations.</p>
+    </div>
+    <ul class="creds">
+      <li><b>Advanced SKYWARN spotter</b>Registered, with National Weather Service training from Huntsville and Birmingham</li>
+      <li><b>Weather-Ready Nation Ambassador</b>Helping people get ready before storms arrive</li>
+      <li><b>Retired volunteer firefighter and EMT</b>Safety Officer with Paden Fire &amp; Rescue</li>
+    </ul>
+  </div>
+  <div class="who">
+    <div><h3>Tim Haithcock Weather</h3><p>This is Tim on the air as himself, independent. No group speaks for him, and he does not speak for them.</p></div>
+    <div><h3>Franklin County Weather with Tim Haithcock</h3><p>Tim's weather page and broadcast for 27 counties in Alabama, Mississippi and Tennessee. It is part of Tim Haithcock Weather.</p></div>
+    <div><h3>Partner organizations</h3><p>Alabama Storm Troopers, Branches Church, Cullman County Weather Team, Paden Fire &amp; Rescue under Chief James E. Murphy, and the Storm Trooper Network. All are on equal footing, listed in ABC order.</p></div>
+  </div>
+  <div class="bot">
+    <img src="assets/storm-bot.webp" alt="Storm Bot, a white robot with glowing blue eyes" width="160" height="160" loading="lazy">
+    <div><h3>Meet Storm Bot</h3><p>She is the AI assistant for Franklin County Weather with Tim Haithcock. You will hear her in the briefing videos and on the live broadcasts. She is a computer program, and Tim runs the show.</p></div>
+  </div>
+  <h3>Your National Weather Service offices</h3>
+  <div id="offices" class="offices"></div>
+  <h3 class="ph">Visit our partner organizations</h3>
+  <p class="scan">Point your phone's camera at a code to open that page on your phone.</p>
+  <ul class="partners">
+    <li><a href="https://www.facebook.com/ALStormTroopers" target="_blank" rel="noopener"><img class="logo" src="assets/partners/ast.webp" alt="" width="339" height="339" loading="lazy"><b>Alabama Storm Troopers</b><span>Facebook page</span></a>
+      <img class="qr" src="assets/partners/ast-qr.png" alt="QR code for Alabama Storm Troopers" width="222" height="222" loading="lazy"></li>
+    <li><a href="https://www.facebook.com/Branches.Global" target="_blank" rel="noopener"><img class="logo" src="assets/partners/branches.webp" alt="" width="339" height="339" loading="lazy"><b>Branches Church</b><span>Facebook page</span></a>
+      <img class="qr" src="assets/partners/branches-qr.png" alt="QR code for Branches Church" width="222" height="222" loading="lazy"></li>
+    <li><a href="https://www.facebook.com/CullmanWX/" target="_blank" rel="noopener"><img class="logo" src="assets/partners/cullman.webp" alt="" width="339" height="339" loading="lazy"><b>Cullman County Weather Team</b><span>Facebook page</span></a>
+      <img class="qr" src="assets/partners/cullman-qr.png" alt="QR code for Cullman County Weather Team" width="222" height="222" loading="lazy"></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61557443424828" target="_blank" rel="noopener"><img class="logo" src="assets/partners/paden.webp" alt="" width="339" height="339" loading="lazy"><b>Paden Fire &amp; Rescue</b><span>Facebook page</span></a>
+      <img class="qr" src="assets/partners/paden-qr.png" alt="QR code for Paden Fire &amp; Rescue" width="246" height="246" loading="lazy"></li>
+    <li><a href="https://www.stormtroopernetwork.com/" target="_blank" rel="noopener"><img class="logo" src="assets/partners/stn.webp" alt="" width="339" height="339" loading="lazy"><b>Storm Trooper Network</b><span>Website</span></a>
+      <img class="qr" src="assets/partners/stn-qr.png" alt="QR code for Storm Trooper Network" width="222" height="222" loading="lazy"></li>
+  </ul>
+</section>
+</main>
+
+<footer class="band">
+  <p class="safe">Stay informed. Stay prepared. Stay safe.</p>
+  <p>This page is not an official source and can be delayed or go down. For decisions about life and property, use the National Weather Service at <a href="https://www.weather.gov" target="_blank" rel="noopener">weather.gov</a>. In an emergency, call 911.</p>
+  <p>Alerts and forecasts: National Weather Service. Outlooks: Storm Prediction Center. Radar: National Weather Service. Roads: U.S. Census Bureau and OpenStreetMap contributors. Map software: Leaflet. Many Franklin County Weather posts are automatic.</p>
+  <div id="privacy"><h2>Your privacy</h2>
+    <p>This site has no accounts, no ads and no visitor tracking. My location and Find my town work in your own browser, and Tim never receives your location or your searches. Your county and map choices are saved only on your device.</p>
+    <p>As with any website, the services that supply the pages, maps, weather and videos can see your internet address and the part of the map you are looking at. YouTube loads only if you press play.</p></div>
+  <p>#FCWXTH #THWX</p>
+</footer>
+<noscript><p style="padding:20px">This page needs JavaScript for live radar and alerts. For current warnings, go to weather.gov.</p></noscript>
+<script src="assets/leaflet.js"></script>
+<script src="assets/data.js?v=1234h"></script>
+<script src="assets/common.js?v=1234h"></script>
+<script src="assets/site.js?v=1234h"></script>
+<script src="assets/briefing.js?v=1234h" defer></script>
+</body>
+</html>
