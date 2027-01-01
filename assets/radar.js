@@ -39,12 +39,14 @@ json('assets/map/us.json'+V).then(u=>{us=u;us.has=new Set(u.cells);
   line(u.states,'states',rS,'#fff',1.8).addTo(wideL);line(u.I,'roads',rR,'#d7b97d',1.3,.8).addTo(wideL);drawSites();detail()}).catch(()=>{});
 function country(){
   if(!us)return;const z=map.getZoom(),need=bounds2(2).filter(k=>us.has.has(k));wide=need.length>45||z<5.5;
-  map[wide?'addLayer':'removeLayer'](wideL);[homeSt,homeCo].forEach(l=>map[wide?'removeLayer':'addLayer'](l));
+  map[wide?'addLayer':'removeLayer'](wideL);map[wide?'removeLayer':'addLayer'](homeCo);
+  /* WX.states is a rough stand-in. Once the exact Census lines are in, it goes away, or the state line shows twice. */
+  map[wide||need.every(k=>cell.get(k)?.d)?'removeLayer':'addLayer'](homeSt);
   const want=new Set(wide?[]:need);
   cell.forEach((c,k)=>{if(!want.has(k)&&c.d){c.all.remove();c.U.remove();c.S.remove();if(cell.size>140)cell.delete(k)}});
   want.forEach(k=>{let c=cell.get(k);
     if(!c){cell.set(k,c={});json(`assets/map/us/${k}.json${V}`).then(d=>{c.d=d;c.all=L.layerGroup();c.U=L.layerGroup();c.S=L.layerGroup();
-        if(d.c)line(d.c,'counties',rC,'#969696',1.2,.8).addTo(c.all);if(d.t)line(d.t,'states',rS,'#fff',1.8).addTo(c.all);if(d.I)line(d.I,'roads',rR,'#d7b97d',2.8).addTo(c.all);
+        if(d.c)line(d.c,'counties',rC,'#969696',1.2,.8).addTo(c.all);if(d.t)line(d.t,'states',rS,'#fff',2.5).addTo(c.all);if(d.I)line(d.I,'roads',rR,'#d7b97d',2.8).addTo(c.all);
         if(d.U)line(d.U,'roads',rR,'#af9669',1.8).addTo(c.U);if(d.S)line(d.S,'roads',rR,'#96825f',1.2).addTo(c.S);soon()}).catch(()=>cell.delete(k));return}
     if(!c.d)return;map.addLayer(c.all);map[z>=7.5?'addLayer':'removeLayer'](c.U);map[z>=9?'addLayer':'removeLayer'](c.S)})}
 let soonT;const soon=()=>{clearTimeout(soonT);soonT=setTimeout(()=>{country();labels()},60)};
