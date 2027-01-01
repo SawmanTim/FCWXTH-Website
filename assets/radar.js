@@ -6,7 +6,8 @@ L.control.zoom({position:'topright'}).addTo(map);
 const canvas=p=>L.canvas({pane:p,padding:.3});
 const line=(pts,pane,renderer,color,weight,opacity=1)=>L.polyline(pts,{pane,renderer,color,weight,opacity,interactive:false,smoothFactor:1});
 const area=L.latLngBounds(C.flatMap(c=>c.r.flat()));
-const pad=()=>innerWidth<701?{paddingTopLeft:[10,118],paddingBottomRight:[10,144]}:{paddingTopLeft:[20,30],paddingBottomRight:[20,78]};
+const slim=matchMedia('(max-width:700px) and (min-height:481px)');   // an upright phone: see "Upright phone" below
+const pad=()=>slim.matches?{paddingTopLeft:[10,($('top')?.offsetHeight||46)+12],paddingBottomRight:[10,92]}:innerWidth<701?{paddingTopLeft:[10,118],paddingBottomRight:[10,144]}:{paddingTopLeft:[20,30],paddingBottomRight:[20,78]};
 /* No glide: Leaflet drops a move that arrives while another one is still gliding. */
 const home=()=>map.fitBounds(area,{...pad(),animate:false});
 home();
@@ -127,7 +128,7 @@ function placeList(){
 $('about').onclick=()=>{const b=$('info');if(b.hidden)shut('info');b.hidden=!b.hidden;$('about').setAttribute('aria-expanded',!b.hidden)};
 $('places').onclick=()=>{const b=$('plist');if(b.hidden)shut('plist');b.hidden=!b.hidden;$('places').setAttribute('aria-expanded',!b.hidden);placeList()};
 /* Only one panel open at a time. */
-const shut=not=>[['plist','places'],['rlist','radars'],['clist','follow'],['flist','find'],['info','about']].forEach(([p,b])=>{if(p!==not&&!$(p).hidden)$(b).click()});
+const shut=not=>[['plist','places'],['rlist','radars'],['clist','follow'],['flist','find'],['info','about'],['mlist','menu']].forEach(([p,b])=>{if(p!==not&&!$(p).hidden)$(b).click()});
 map.on('click',()=>shut());
 
 /* What our lists show inside a warning polygon. Counts every kind, shown on the map or not. */
@@ -292,7 +293,7 @@ async function find(a){
 let trip=0;
 /* ride: the map is keeping up with My location. Dragging, a jump to a warning, or going anywhere else ends it. */
 let ride=false;function setRide(v){ride=v;$('me').setAttribute('aria-pressed',v)}
-const go=async a=>{setRide(false);const me=++trip;held=a.key;since=Date.now();$('focus').classList.remove('open');const g=a.geo?L.geoJSON(a.geo).getBounds():await find(a);if(me!==trip||held!==a.key||!g.isValid())return;if(us){const b=closest(g.getCenter());if(b!==radar)tune(b)}map.fitBounds(g,{...(squat()&&innerWidth>=600?{paddingTopLeft:[175,62],paddingBottomRight:[340,62]}:{...pad(),paddingBottomRight:[20,innerWidth<701?285:innerHeight<600?110:290]}),maxZoom:10.5,animate:false});box()};
+const go=async a=>{setRide(false);const me=++trip;held=a.key;since=Date.now();$('focus').classList.remove('open');const g=a.geo?L.geoJSON(a.geo).getBounds():await find(a);if(me!==trip||held!==a.key||!g.isValid())return;if(us){const b=closest(g.getCenter());if(b!==radar)tune(b)}map.fitBounds(g,{...(squat()&&innerWidth>=600?{paddingTopLeft:[175,62],paddingBottomRight:[340,62]}:{...pad(),paddingBottomRight:[20,slim.matches?235:innerWidth<701?285:innerHeight<600?110:290]}),maxZoom:10.5,animate:false});box()};
 const goHome=keep=>{setRide(false);held=null;if(keep)home();else coverHome();box()};
 function box(){
   const a=live().find(x=>x.key===held),f=$('focus');f.hidden=!a;if(!a)return;
@@ -482,9 +483,19 @@ $('fclose').onclick=shutFind;$('flist').addEventListener('keydown',e=>{if(e.key=
 setInterval(()=>{if(spotMe&&!spotMe.name&&!document.hidden)ask(moved,()=>{meDraw()})},60000);
 /* Top row: everything sits under the first warning box and the radar box, whatever their size. */
 function rows(){
+  if(slim.matches){const d=$('drive'),h=$('top').offsetHeight+8,dh=d.hidden?0:d.offsetHeight+6;for(const [k,v] of [['r2',h],['dt',h],['after',h+dh],['first',0]])el.parentNode.style.setProperty('--'+k,v+'px');return}
   const c=$('counts'),one=(c.firstElementChild||c).offsetHeight,t=$('radarTime'),d=$('drive'),dh=d.hidden?0:d.offsetHeight+6,flat=squat()&&innerWidth>=600,phone=!flat&&innerWidth<701,two=!flat&&innerWidth<900,r2=Math.max(one,t.offsetHeight)+18,
     pop=!!(spotMe?.dot?.isPopupOpen()),v={r2,tw:t.offsetWidth,fw:$('find').offsetWidth,dt:phone&&pop?r2:r2+50,after:phone?r2+50+(pop?0:dh):two?r2+50:r2,first:phone?r2+44+dh-one-12:squat()&&dh?r2+dh-one-18:0};
   for(const k in v)el.parentNode.style.setProperty('--'+k,v[k]+'px')}
-const seeRows=new ResizeObserver(rows);['counts','radarTime','drive','find'].forEach(k=>seeRows.observe($(k)));seeRows.observe(el);map.on('popupopen popupclose',()=>setTimeout(rows));new MutationObserver(rows).observe($('counts'),{childList:true});rows();
+/* ---------- Upright phone ---------- one bar on top, three buttons at the bottom, and the rest inside Menu (Tim, 12/31/26).
+   The same buttons are moved, not copied, and they go back where they were on a sideways phone, iPad or computer. */
+const topBar=document.createElement('div');topBar.id='top';el.after(topBar);
+const MOVES=[['counts',topBar],['radarTime',topBar],['me',$('play').parentNode],...['find','home','radars','places','follow','smooth','about'].map(k=>[k,$('mlist')])].map(([k,to])=>{const spot=document.createComment(k);$(k).before(spot);return{k,to,spot}});
+function arrange(){
+  shut();MOVES.forEach(({k,to,spot})=>slim.matches?to.append($(k)):spot.after($(k)));if(slim.matches)$('play').parentNode.append($('menu'));rows()}
+$('menu').onclick=()=>{const b=$('mlist');if(b.hidden)shut('mlist');b.hidden=!b.hidden;$('menu').setAttribute('aria-expanded',!b.hidden)};
+$('mlist').addEventListener('click',e=>{if(e.target.closest('button')&&!$('mlist').hidden)$('menu').click()});
+slim.addEventListener('change',arrange);arrange();
+const seeRows=new ResizeObserver(rows);seeRows.observe(topBar);['counts','radarTime','drive','find'].forEach(k=>seeRows.observe($(k)));seeRows.observe(el);map.on('popupopen popupclose',()=>setTimeout(rows));new MutationObserver(rows).observe($('counts'),{childList:true});rows();
 window.SSR={storm:STORM,stormDraw,map,loop,tune,cell,fac,get radar(){return radar},status(o){Object.assign(status,o);drawSites();radarList()},cover,test(a){turn++;all=a;loaded=coverKey();failed=false;good=Date.now();draw()},get held(){return held},get me(){return spotMe},get ride(){return ride},get watching(){return watching!==null},gap,motion,arrows:moves,get line(){return line_}};
 }
