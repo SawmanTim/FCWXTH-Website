@@ -1,19 +1,26 @@
 {
- "made": "2026-12-31T15:05:00-06:00",
+ "made": "2027-01-01T03:02:00-06:00",
  "level": 0,
- "watch": 0,
- "head": "Quiet for now",
+ "watch": 1,
+ "head": "Something to watch Tuesday",
  "text": [
-  "No severe weather is in the forecast for our area from Thursday, December 31 through Monday, January 4. Saturday, January 2 may bring some light rain or drizzle. It turns windy Sunday evening, January 3, into Monday morning, with gusts of 30 to 40 mph possible in north Alabama, and rain is likely Monday. The National Weather Service does not expect severe storms with that rain, but details could still change."
+  "The Storm Prediction Center has no severe weather outlook for our area from Friday, January 1 through Thursday, January 7. Saturday, January 2 may bring some light rain or drizzle. It turns windy Sunday evening, January 3, into Monday morning, with gusts of 30 to 40 mph possible in north Alabama, and rain is likely Monday. According to our analysis, Tuesday, January 5 is worth watching. That is an early heads-up with low confidence, and the National Weather Service is not calling for severe storms right now."
  ],
- "do": "Nothing you need to do right now. Check back for the next briefing.",
+ "do": "Keep your plans, and check the next briefing.",
  "pictures": [
   {
-   "src": "2026-12-31_1505/01_spc.webp",
+   "src": "2027-01-01_0302/01_spc.webp",
    "w": 1600,
    "h": 1786,
    "title": "The official outlook",
    "note": "Where the Storm Prediction Center says severe storms are possible. Our 27 counties are outlined in gold."
+  },
+  {
+   "src": "2027-01-01_0302/02_models_2027-01-05.webp",
+   "w": 1600,
+   "h": 3296,
+   "title": "Do the forecasts agree? Tuesday",
+   "note": "Two computer forecasts side by side. When they look alike, we can be more sure."
   }
  ]
 }
