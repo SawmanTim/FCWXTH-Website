@@ -79,6 +79,8 @@
 #plist,#clist,#info{left:auto;right:12px;bottom:62px;max-height:calc(100% - 72px)}#rlist{left:auto;right:12px;bottom:auto;top:62px;max-height:calc(100% - 72px)}
 #focus{bottom:62px}#menote{right:12px}
 #drive{position:absolute;z-index:899;right:12px;top:var(--dt,66px);max-width:300px;margin:0;background:#000;border:2px solid #ff8080;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;font-weight:700}#drive[hidden]{display:none}
+/* Bigger screens: the color strip is a third as long, in the left corner (Tim, 12/31/26). Phones keep the full width. */
+@media(min-width:701px){.tools{justify-content:space-between}.scale{flex:0 0 max(33%,350px)}.scale u,.scale em{font-size:11px}.scale span{font-size:10px}}
 /* Fingers pinch to zoom, so only a mouse needs the two zoom buttons. */
 @media(hover:none){#zin,#zout{display:none}}
 @media(max-width:700px){#counts,#radarTime{font-size:12px}#counts>b,#counts:not(:has(*)),#counts button,#radarTime{padding:4px 10px}.scale{padding:3px 8px;font-size:11px}.scale span{font-size:10px;padding-left:2px}#focus{padding:8px 14px}}
