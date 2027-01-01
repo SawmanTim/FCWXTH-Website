@@ -1,0 +1,49 @@
+name: Website watch
+
+# Opens fcwxth.com every 4 minutes. When all is well it pings healthchecks.io; when the
+# pings stop, healthchecks.io messages the owner (so it also notices if this stops).
+# GitHub's own schedule is too slow and uneven, so each run loops for 5.8 hours and queues the next.
+on:
+  schedule:
+    - cron: "17,47 * * * *"     # backstop: restarts the loop if it ever dies
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: read
+  actions: write                # to queue the next run
+
+concurrency:
+  group: website-watch          # one at a time; GitHub keeps at most one waiting
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 356
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Queue the next run
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Check every 4 minutes
+        env:
+          SITE_PING: ${{ secrets.SITE_PING }}
+          BRIEFING_PING: ${{ secrets.BRIEFING_PING }}
+        run: |
+          ping() { [ -z "$1" ] && { echo "::warning::ping address is not set"; return; }; curl -fsS -m 10 --retry 3 -o /dev/null "$1" || echo "::warning::ping failed"; }
+          end=$((SECONDS + 20900))
+          while [ $SECONDS -lt $end ]; do
+            read -r site brief < <(timeout 150 python3 .github/site_check.py) || true
+            echo "$(date -u +%H:%M) site=${site:-none} briefing=${brief:-none}"
+            if [ "$site" = up ]; then ping "$SITE_PING"; fi
+            # a site outage has its own alert, so it does not also set off the briefing one
+            if [ "$brief" = fresh ] || { [ "$site" = down ] && [ "$brief" = unknown ]; }; then ping "$BRIEFING_PING"; fi
+            sleep 240
+          done
