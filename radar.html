@@ -19,8 +19,8 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/DejaVuSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=1234k">
-<link rel="stylesheet" href="assets/radar.css?v=1234k">
+<link rel="stylesheet" href="assets/site.css?v=1234o">
+<link rel="stylesheet" href="assets/radar.css?v=1234o">
 </head>
 <body class="ssr">
 <header>
@@ -30,9 +30,7 @@
 <main>
   <div id="rmap" role="region" aria-label="Live radar map"></div>
   <div id="counts" aria-live="polite">Loading warnings</div>
-  <button id="me" type="button" aria-pressed="false">My location</button>
-  <button id="find" type="button" aria-expanded="false" aria-controls="flist">Find my town</button>
-  <p id="radarTime" role="status">Loading radar</p>
+  <button id="radarTime" type="button" aria-expanded="false" aria-controls="rlist" title="Choose a radar">Loading radar</button>
   <div id="flist" role="group" aria-label="Find my town" hidden>
     <form id="fform"><label for="town">Town or zip code</label><input id="town" type="search" autocomplete="off" placeholder="Russellville or 35653"><button id="fclose" type="button">Close</button></form>
     <div id="fout" aria-live="polite"></div>
@@ -44,16 +42,21 @@
   <div id="plist" role="group" aria-label="Storm layers and places on the map" hidden></div>
   <div id="clist" role="group" aria-label="Follow warnings" hidden></div>
   <div id="rlist" role="group" aria-label="Choose a radar" hidden></div>
-  <div id="mlist" role="group" aria-label="Map menu" hidden></div>
-  <div class="tools">
+  <div id="mlist" role="group" aria-label="Map menu" hidden>
     <button id="play" type="button">Play loop</button>
+    <button id="me" type="button" aria-pressed="false">My location</button>
+    <button id="find" type="button" aria-expanded="false" aria-controls="flist">Find my town</button>
     <button id="home" type="button">27 counties</button>
-    <button id="radars" type="button" aria-expanded="false" aria-controls="rlist" title="Choose a radar">KGWX</button>
     <button id="places" type="button" aria-expanded="false" aria-controls="plist">Layers</button>
     <button id="follow" type="button" aria-pressed="true" aria-expanded="false" aria-controls="clist">Follow warnings</button>
     <button id="smooth" type="button" aria-pressed="true">Smooth</button>
-    <button id="menu" type="button" aria-expanded="false" aria-controls="mlist">Menu</button>
+    <button id="about" type="button" aria-expanded="false" aria-controls="info">About this map</button>
+    <button id="zin" type="button">Zoom in</button>
+    <button id="zout" type="button">Zoom out</button>
+  </div>
+  <div class="tools">
     <div class="scale" role="img" aria-label="Radar colors from 10 to 70 dBZ, light to heavy"><b><u>Light</u><em>dBZ</em><u>Heavy</u></b><i></i><span style="--n:2">10</span><span style="--n:3">20</span><span style="--n:4">30</span><span style="--n:5">40</span><span style="--n:6">50</span><span style="--n:7">60</span><span style="--n:8">70</span></div>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="mlist">Menu</button>
   </div>
   <div id="info" role="group" aria-label="About this map" hidden><h2>About this map</h2>
     <p><b>Not an official source.</b> Lists of places may not be complete. For official warnings, go to <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</p>
@@ -61,11 +64,11 @@
     <p>Maps: U.S. Census Bureau and © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
     <p>My location works in your own browser. Tim never receives it. <a href="index.html#privacy">Your privacy</a></p></div>
 </main>
-<div class="strip"><b>This page does not sound an alarm. Have another way to get warnings, day and night.</b><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button id="about" type="button" aria-expanded="false" aria-controls="info">About this map</button></div>
+<div class="strip"><b>This page does not sound an alarm. Have another way to get warnings, day and night.</b><a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
 <noscript><p style="padding:20px">This page needs JavaScript. For current warnings, go to weather.gov.</p></noscript>
 <script src="assets/leaflet.js"></script>
-<script src="assets/data.js?v=1234k"></script>
-<script src="assets/common.js?v=1234k"></script>
-<script src="assets/radar.js?v=1234k"></script>
+<script src="assets/data.js?v=1234o"></script>
+<script src="assets/common.js?v=1234o"></script>
+<script src="assets/radar.js?v=1234o"></script>
 </body>
 </html>
