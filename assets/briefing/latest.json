@@ -1,19 +1,40 @@
 {
- "made": "2027-01-01T15:05:00-06:00",
+ "made": "2027-01-02T03:01:00-06:00",
  "level": 0,
- "watch": 0,
- "head": "Quiet for now",
+ "watch": 1,
+ "head": "Something to watch Tuesday",
  "text": [
-  "The Storm Prediction Center has no severe weather outlook for our area from Friday, January 1 through Thursday, January 7. Light rain or drizzle is possible Friday night into Saturday morning, January 2. It turns windy late Sunday evening, January 3, into Monday morning, with gusts of 25 to 35 mph possible in north Alabama, and rain is likely Monday. The National Weather Service does not expect severe storms with that rain, but details could still change."
+  "Saturday, January 2 looks cloudy with some drizzle or light rain, mainly in the morning. It turns windy late Sunday evening, January 3, into Monday morning, January 4, with gusts of 25 to 35 mph possible in north Alabama, and rain is likely Monday. According to our analysis, Tuesday, January 5 is worth watching for a stronger storm, but our confidence is low. The Storm Prediction Center has no severe weather outlook for our area that day, and the National Weather Service does not expect severe storms right now."
  ],
- "do": "Nothing you need to do right now. Check back for the next briefing.",
+ "do": "Keep your plans, and check the next briefing.",
  "pictures": [
   {
-   "src": "2027-01-01_1505/01_spc.webp",
+   "src": "2027-01-02_0301/01_spc.webp",
    "w": 1600,
    "h": 1786,
    "title": "The official outlook",
    "note": "Where the Storm Prediction Center says severe storms are possible. Our 27 counties are outlined in gold."
+  },
+  {
+   "src": "2027-01-02_0301/02_models_2027-01-05.webp",
+   "w": 1600,
+   "h": 3296,
+   "title": "Do the forecasts agree? Tuesday",
+   "note": "Two computer forecasts side by side. When they look alike, we can be more sure."
+  },
+  {
+   "src": "2027-01-02_0301/03_rotation_2027-01-05.webp",
+   "w": 1600,
+   "h": 1906,
+   "title": "Where storms could rotate, Tuesday",
+   "note": "Brighter streaks are where a computer forecast shows storms turning. The exact spots will change."
+  },
+  {
+   "src": "2027-01-02_0301/04_radar_2027-01-05.webp",
+   "w": 1600,
+   "h": 1946,
+   "title": "What radar could look like, Tuesday",
+   "note": "A computer's best guess, hour by hour. Real storms will not follow it exactly."
   }
  ]
 }
