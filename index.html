@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/DejaVuSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/leaflet.css">
-<link rel="stylesheet" href="assets/site.css?v=1234u">
+<link rel="stylesheet" href="assets/site.css?v=1234y">
 </head>
 <body>
 <a class="skip" href="#now">Skip to current alerts</a>
@@ -52,7 +52,7 @@
       <span id="radarTime">Loading radar</span>
       <a class="btn" href="radar.html">Full radar</a>
     </div>
-    <div class="key" aria-label="Radar colors, light to heavy"><span>Light</span><i></i><span>Heavy</span></div>
+    <div class="key" role="img" aria-label="Radar colors from 10 to 70 dBZ, light to heavy"><b><u>Light</u><em>dBZ</em><u>Heavy</u></b><i></i><span style="--n:2">10</span><span style="--n:3">20</span><span style="--n:4">30</span><span style="--n:5">40</span><span style="--n:6">50</span><span style="--n:7">60</span><span style="--n:8">70</span></div>
   </div>
 </section>
 
@@ -93,7 +93,7 @@
   <p class="lede">The Storm Prediction Center rates the chance of severe thunderstorms from 1 to 5. Each county below shows the highest level that touches it. Franklin County, Alabama, is outlined in gold.</p>
   <div id="spc" class="spc"></div>
   <ol class="scale" aria-label="Risk levels">
-    <li style="--c:#66A366"><b>1</b>Marginal</li><li style="--c:#FFE066"><b>2</b>Slight</li><li style="--c:#FFA366"><b>3</b>Enhanced</li><li style="--c:#E06666"><b>4</b>Moderate</li><li style="--c:#EE99EE"><b>5</b>High</li>
+    <li style="--c:#C1E9C1"><b>0</b>Not severe</li><li style="--c:#66A366"><b>1</b>Marginal</li><li style="--c:#FFE066"><b>2</b>Slight</li><li style="--c:#FFA366"><b>3</b>Enhanced</li><li style="--c:#E06666"><b>4</b>Moderate</li><li style="--c:#EE99EE"><b>5</b>High</li>
   </ol>
   <p class="stamp">Source: NOAA Storm Prediction Center. A low number is not a promise. Dangerous storms can happen at level 1.</p>
 </section>
@@ -207,9 +207,9 @@
 </footer>
 <noscript><p style="padding:20px">This page needs JavaScript for live radar and alerts. For current warnings, go to weather.gov.</p></noscript>
 <script src="assets/leaflet.js"></script>
-<script src="assets/data.js?v=1234u"></script>
-<script src="assets/common.js?v=1234u"></script>
-<script src="assets/site.js?v=1234u"></script>
-<script src="assets/briefing.js?v=1234u" defer></script>
+<script src="assets/data.js?v=1234y"></script>
+<script src="assets/common.js?v=1234y"></script>
+<script src="assets/site.js?v=1234y"></script>
+<script src="assets/briefing.js?v=1234y" defer></script>
 </body>
 </html>
